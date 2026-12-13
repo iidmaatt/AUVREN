@@ -2,627 +2,1495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#EAE4DA">
-
-<title>AUVREN | Independent Digital Design Studio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --ivory: #EAE4DA;
-  --dark: #24211E;
-  --bronze: #B99A70;
-  --taupe: #82776B;
-  --white: #F5F1EA;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--ivory);
-  color: var(--dark);
-  font-family: 'Manrope', sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-header {
-  height: 90px;
-  padding: 0 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #24211E22;
-}
-
-.logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  letter-spacing: 5px;
-  font-weight: 600;
-}
-
-nav {
-  display: flex;
-  gap: 38px;
-  align-items: center;
-}
-
-nav a {
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  transition: color .3s;
-}
-
-nav a:hover {
-  color: var(--bronze);
-}
-
-.nav-contact {
-  border: 1px solid var(--dark);
-  padding: 12px 19px;
-}
-
-.hero {
-  min-height: 690px;
-  padding: 100px 10% 110px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--taupe);
-  text-transform: uppercase;
-  margin-bottom: 35px;
-}
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-  font-size: clamp(65px, 9vw, 125px);
-  line-height: .92;
-  max-width: 950px;
-}
-
-.hero h1 span {
-  color: var(--bronze);
-  font-style: italic;
-}
-
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-top: 65px;
-  gap: 30px;
-}
-
-.hero-description {
-  max-width: 370px;
-  font-size: 13px;
-  line-height: 2;
-  color: var(--taupe);
-}
-
-.text-link {
-  display: inline-block;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--bronze);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.hero-decoration {
-  position: absolute;
-  right: 8%;
-  top: 20%;
-  width: 220px;
-  height: 220px;
-  border: 1px solid #B99A7055;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.hero-decoration::before {
-  content: "";
-  position: absolute;
-  width: 155px;
-  height: 155px;
-  border: 1px solid #B99A7088;
-  transform: rotate(45deg);
-}
-
-.hero-decoration::after {
-  content: "A";
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 100px;
-  color: var(--bronze);
-}
-
-.section {
-  padding: 120px 10%;
-}
-
-.section-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--bronze);
-  text-transform: uppercase;
-  margin-bottom: 30px;
-}
-
-.section h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 6vw, 75px);
-  font-weight: 400;
-  line-height: 1.05;
-}
-
-.about {
-  background: var(--dark);
-  color: var(--ivory);
-}
-
-.about-content {
-  max-width: 850px;
-}
-
-.about-text {
-  margin-top: 35px;
-  max-width: 550px;
-  color: #BEB5A9;
-  font-size: 13px;
-  line-height: 2.2;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-  margin-top: 75px;
-}
-
-.service {
-  padding-top: 25px;
-  border-top: 1px solid #B99A7077;
-}
-
-.service-number {
-  color: var(--bronze);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.service h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 29px;
-  font-weight: 500;
-  margin-top: 25px;
-}
-
-.service p {
-  margin-top: 15px;
-  font-size: 12px;
-  color: var(--taupe);
-  line-height: 2;
-}
-
-.work {
-  background: var(--white);
-}
-
-.work-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 30px;
-}
-
-.work-intro p {
-  max-width: 280px;
-  color: var(--taupe);
-  font-size: 12px;
-  line-height: 2;
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 35px;
-  margin-top: 65px;
-}
-
-.work-card {
-  min-width: 0;
-}
-
-.work-image {
-  aspect-ratio: 1.35;
-  background: #D8CFC2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.work-image span {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(30px, 5vw, 65px);
-  color: #82776B;
-  letter-spacing: 3px;
-  transition: transform .6s;
-}
-
-.work-card:hover .work-image span {
-  transform: scale(1.08);
-}
-
-.work-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  font-weight: 500;
-  margin-top: 22px;
-}
-
-.work-card p {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--taupe);
-  margin-top: 8px;
-  text-transform: uppercase;
-}
-
-.contact {
-  background: var(--ivory);
-  text-align: center;
-}
-
-.contact h2 {
-  max-width: 750px;
-  margin: auto;
-}
-
-.contact p {
-  color: var(--taupe);
-  font-size: 12px;
-  margin: 30px auto;
-  line-height: 2;
-}
-
-.contact-link {
-  display: inline-block;
-  padding: 17px 30px;
-  background: var(--dark);
-  color: var(--ivory);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  transition: background .3s;
-}
-
-.contact-link:hover {
-  background: var(--bronze);
-}
-
-footer {
-  padding: 35px 7%;
-  background: var(--dark);
-  color: #BEB5A9;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-footer .logo {
-  color: var(--ivory);
-  font-size: 25px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 750px) {
-  header {
-    height: 75px;
-    padding: 0 6%;
-  }
-
-  .logo {
-    font-size: 28px;
-  }
-
-  nav {
-    gap: 15px;
-  }
-
-  nav a {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .nav-contact {
-    padding: 9px;
-  }
-
-  .hero {
-    min-height: 600px;
-    padding: 100px 7%;
-  }
-
-  .hero-decoration {
-    width: 125px;
-    height: 125px;
-    right: 5%;
-    top: 12%;
-    opacity: .5;
-  }
-
-  .hero-decoration::before {
-    width: 90px;
-    height: 90px;
-  }
-
-  .hero-decoration::after {
-    font-size: 65px;
-  }
-
-  .hero-bottom {
-    flex-direction: column;
-    align-items: start;
-  }
-
-  .section {
-    padding: 85px 7%;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .work-intro {
-    flex-direction: column;
-    align-items: start;
-  }
-
-  footer {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-  }
-}
-
-@media (max-width: 430px) {
-  nav {
-    gap: 10px;
-  }
-
-  nav a {
-    font-size: 7px;
-  }
-
-  .nav-contact {
-    padding: 8px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eae4da">
+  <meta name="description" content="AUVREN is an independent digital design studio creating distinctive websites and digital experiences.">
+  <title>AUVREN | Independent Digital Design Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #eae4da;
+      --paper: #f5f1ea;
+      --dark: #24211e;
+      --black: #090909;
+      --bronze: #b99a70;
+      --taupe: #82776b;
+      --line: rgba(36, 33, 30, 0.18);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--dark);
+      font-family: var(--sans);
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 100px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--taupe);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--bronze);
+    }
+
+    /* HEADER */
+
+    header {
+      height: 88px;
+      padding: 0 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 20;
+      background: var(--ivory);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 34px;
+      letter-spacing: 0.09em;
+      font-weight: 600;
+    }
+
+    .nav-area {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    nav a {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--bronze);
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .language-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--taupe);
+      cursor: pointer;
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .language-switch button.active {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .language-switch span {
+      color: var(--bronze);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--dark);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 690px;
+      padding: 105px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 52px;
+      color: var(--taupe);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(68px, 8.3vw, 116px);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      font-weight: 400;
+      max-width: 720px;
+      margin: 25px 0 30px;
+    }
+
+    .hero h1 em {
+      color: var(--bronze);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 390px;
+      color: var(--taupe);
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 36px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bronze);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: gap 0.3s ease;
+    }
+
+    .text-link:hover {
+      gap: 34px;
+    }
+
+    .text-link span {
+      color: var(--bronze);
+      font-size: 17px;
+    }
+
+    .hero-image-wrap {
+      height: 460px;
+      position: relative;
+    }
+
+    .hero-image {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      transition: transform 1s ease;
+    }
+
+    .hero-image-wrap:hover img {
+      transform: scale(1.035);
+    }
+
+    .hero-image-caption {
+      position: absolute;
+      right: -24px;
+      bottom: 24px;
+      background: var(--paper);
+      padding: 16px 20px;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .hero-index {
+      position: absolute;
+      left: 50px;
+      bottom: 35px;
+      color: var(--taupe);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+    }
+
+    /* INTRO STRIP */
+
+    .intro-strip {
+      background: var(--dark);
+      color: var(--ivory);
+      padding: 35px 0;
+    }
+
+    .intro-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .intro-strip p {
+      font-family: var(--serif);
+      font-size: clamp(23px, 3vw, 38px);
+      line-height: 1.2;
+      max-width: 780px;
+    }
+
+    .intro-strip .eyebrow {
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+
+    /* STUDIO */
+
+    .studio {
+      padding: 145px 0;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 100px;
+    }
+
+    .studio-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .studio-number {
+      font-family: var(--serif);
+      font-size: 100px;
+      color: var(--bronze);
+      line-height: 1;
+    }
+
+    .studio-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin: 25px 0 35px;
+    }
+
+    .studio-content h2 em {
+      color: var(--bronze);
+    }
+
+    .studio-content p {
+      color: var(--taupe);
+      font-size: 13px;
+      line-height: 2.1;
+      max-width: 570px;
+      margin-bottom: 18px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--paper);
+      padding: 125px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 65px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(50px, 6vw, 76px);
+      line-height: 0.95;
+      font-weight: 400;
+      margin-top: 22px;
+    }
+
+    .section-heading > p {
+      max-width: 300px;
+      color: var(--taupe);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .service-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 65px 1fr 1fr 35px;
+      gap: 25px;
+      align-items: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding 0.3s ease;
+    }
+
+    .service-item:hover {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .service-number {
+      color: var(--bronze);
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+
+    .service-item h3 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+    }
+
+    .service-item p {
+      color: var(--taupe);
+      font-size: 11px;
+      line-height: 1.8;
+      max-width: 340px;
+    }
+
+    .service-arrow {
+      font-size: 20px;
+      color: var(--bronze);
+      text-align: right;
+    }
+
+    /* WORK */
+
+    .work {
+      padding: 140px 0;
+    }
+
+    .work-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 65px;
+      gap: 30px;
+    }
+
+    .work-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(54px, 7vw, 88px);
+      line-height: 0.9;
+      font-weight: 400;
+      margin-top: 22px;
+    }
+
+    .work-heading p {
+      max-width: 280px;
+      color: var(--taupe);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 75px 45px;
+      align-items: start;
+    }
+
+    .project:nth-child(2) {
+      margin-top: 150px;
+    }
+
+    .project:nth-child(3) {
+      grid-column: 1 / 3;
+      width: 72%;
+      margin-left: 14%;
+    }
+
+    .project-image {
+      position: relative;
+      overflow: hidden;
+      background: #d3c9bb;
+    }
+
+    .project:nth-child(1) .project-image {
+      height: 440px;
+    }
+
+    .project:nth-child(2) .project-image {
+      height: 350px;
+    }
+
+    .project:nth-child(3) .project-image {
+      height: 430px;
+    }
+
+    .project-image img {
+      transition: transform 0.8s ease;
+    }
+
+    .project:hover .project-image img {
+      transform: scale(1.04);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 9, 0.12);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .project:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      gap: 20px;
+    }
+
+    .project-meta h3 {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 400;
+    }
+
+    .project-meta span {
+      color: var(--taupe);
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .project-description {
+      color: var(--taupe);
+      font-size: 11px;
+      line-height: 1.8;
+      margin-top: 8px;
+      max-width: 440px;
+    }
+
+    .concept-note {
+      display: inline-block;
+      margin-top: 13px;
+      color: var(--bronze);
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    /* APPROACH */
+
+    .approach {
+      background: var(--dark);
+      color: var(--ivory);
+      padding: 135px 0;
+    }
+
+    .approach .section-label {
+      color: #b7aa9b;
+    }
+
+    .approach-heading {
+      display: grid;
+      grid-template-columns: 1fr 0.7fr;
+      gap: 80px;
+      align-items: end;
+      margin: 25px 0 75px;
+    }
+
+    .approach-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(55px, 7vw, 88px);
+      font-weight: 400;
+      line-height: 0.9;
+    }
+
+    .approach-heading h2 em {
+      color: var(--bronze);
+    }
+
+    .approach-heading p {
+      color: #b7aa9b;
+      font-size: 12px;
+      line-height: 2;
+      max-width: 350px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(234, 228, 218, 0.25);
+    }
+
+    .step {
+      padding: 28px 25px 0 0;
+      border-right: 1px solid rgba(234, 228, 218, 0.2);
+      margin-right: 25px;
+    }
+
+    .step:last-child {
+      border-right: 0;
+      margin-right: 0;
+    }
+
+    .step-number {
+      font-family: var(--serif);
+      color: var(--bronze);
+      font-size: 28px;
+    }
+
+    .step h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      margin: 22px 0 12px;
+    }
+
+    .step p {
+      color: #b7aa9b;
+      font-size: 11px;
+      line-height: 1.9;
+      max-width: 220px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      padding: 140px 0 120px;
+    }
+
+    .contact-box {
+      background: var(--paper);
+      padding: 85px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      align-items: end;
+    }
+
+    .contact h2 {
+      font-family: var(--serif);
+      font-size: clamp(60px, 8vw, 100px);
+      font-weight: 400;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      margin: 25px 0;
+    }
+
+    .contact h2 em {
+      color: var(--bronze);
+    }
+
+    .contact-copy {
+      color: var(--taupe);
+      font-size: 12px;
+      line-height: 1.9;
+      max-width: 400px;
+    }
+
+    .contact-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 17px;
+    }
+
+    .contact-action .eyebrow {
+      color: var(--taupe);
+    }
+
+    .contact-email {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.5vw, 30px);
+      border-bottom: 1px solid var(--bronze);
+      padding-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--black);
+      color: var(--ivory);
+      padding: 45px 0 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(234, 228, 218, 0.2);
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 38px;
+      letter-spacing: 0.09em;
+    }
+
+    .footer-tagline {
+      color: var(--bronze);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 25px;
+      color: #9c9287;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      header {
+        padding: 0 30px;
+      }
+
+      .container {
+        width: min(100% - 60px, 700px);
+      }
+
+      .hero {
+        padding-top: 75px;
+      }
+
+      .hero-main {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 35px;
+      }
+
+      .hero-image-wrap {
+        height: 390px;
+      }
+
+      .studio-grid {
+        gap: 45px;
+      }
+
+      .contact-box {
+        padding: 55px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        height: 75px;
+        padding: 0 22px;
+      }
+
+      .logo {
+        font-size: 30px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-area {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: var(--ivory);
+        padding: 28px 25px 35px;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+      }
+
+      .nav-area.open {
+        display: flex;
+      }
+
+      nav {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .container {
+        width: calc(100% - 44px);
+      }
+
+      .hero {
+        padding: 65px 0 80px;
+      }
+
+      .hero-topline {
+        margin-bottom: 35px;
+      }
+
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero h1 {
+        font-size: clamp(65px, 16vw, 94px);
+      }
+
+      .hero-image-wrap {
+        height: 350px;
+        margin-right: 15px;
+      }
+
+      .hero-image-caption {
+        right: -15px;
+      }
+
+      .hero-index {
+        display: none;
+      }
+
+      .intro-strip {
+        padding: 30px 0;
+      }
+
+      .intro-strip-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .studio,
+      .work,
+      .contact {
+        padding: 90px 0;
+      }
+
+      .studio-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .studio-number {
+        font-size: 70px;
+      }
+
+      .services,
+      .approach {
+        padding: 90px 0;
+      }
+
+      .section-heading,
+      .work-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        margin-bottom: 45px;
+      }
+
+      .service-item {
+        grid-template-columns: 35px 1fr 20px;
+        gap: 12px;
+        padding: 24px 0;
+      }
+
+      .service-item h3 {
+        font-size: 27px;
+      }
+
+      .service-item p {
+        grid-column: 2 / 3;
+        grid-row: 2;
+      }
+
+      .service-arrow {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .project:nth-child(2) {
+        margin-top: 0;
+      }
+
+      .project:nth-child(3) {
+        grid-column: auto;
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .project:nth-child(1) .project-image,
+      .project:nth-child(2) .project-image,
+      .project:nth-child(3) .project-image {
+        height: 310px;
+      }
+
+      .project-meta h3 {
+        font-size: 29px;
+      }
+
+      .approach-heading {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 50px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 35px;
+      }
+
+      .step:nth-child(2) {
+        border-right: 0;
+      }
+
+      .step {
+        margin-right: 15px;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 40px 25px;
+        gap: 40px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-top {
+        gap: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="#" class="logo">AUVREN</a>
+  <header>
+    <a href="#home" class="logo">AUVREN.</a>
 
-  <nav>
-    <a href="#studio">Studio</a>
-    <a href="#services">Services</a>
-    <a href="#work">Work</a>
-    <a href="#contact" class="nav-contact">Contact</a>
-  </nav>
-</header>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
-<main>
+    <div class="nav-area" id="navArea">
+      <nav>
+        <a href="#studio" data-i18n="navStudio">Studio</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#approach" data-i18n="navApproach">Approach</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
 
-<section class="hero">
-  <div class="eyebrow">Independent Digital Design Studio</div>
-
-  <h1>
-    Designed for<br>
-    <span>What's Next.</span>
-  </h1>
-
-  <div class="hero-decoration"></div>
-
-  <div class="hero-bottom">
-    <p class="hero-description">
-      We create distinctive digital experiences that elevate
-      how businesses are perceived, experienced and remembered.
-    </p>
-
-    <a href="#work" class="text-link">Explore our work ↗</a>
-  </div>
-</section>
-
-<section class="section about" id="studio">
-  <div class="about-content reveal">
-    <div class="section-label">01 / The Studio</div>
-
-    <h2>
-      Digital experiences<br>
-      with a sense of purpose.
-    </h2>
-
-    <p class="about-text">
-      AUVREN is an independent digital design studio focused
-      on creating distinctive websites through thoughtful
-      design, purposeful functionality and attention to detail.
-      <br><br>
-      We believe a website should do more than simply exist.
-      It should communicate identity, create confidence and
-      leave a lasting impression.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="services">
-  <div class="section-label">02 / What We Do</div>
-
-  <h2>Considered design.<br>Purposeful execution.</h2>
-
-  <div class="services-grid">
-
-    <div class="service reveal">
-      <div class="service-number">01</div>
-      <h3>Website Design</h3>
-      <p>
-        Distinctive visual identities translated into
-        thoughtful, elegant and engaging digital experiences.
-      </p>
-    </div>
-
-    <div class="service reveal">
-      <div class="service-number">02</div>
-      <h3>Web Development</h3>
-      <p>
-        Responsive and functional websites designed
-        with attention to detail and usability.
-      </p>
-    </div>
-
-    <div class="service reveal">
-      <div class="service-number">03</div>
-      <h3>Digital Experiences</h3>
-      <p>
-        Purposeful digital solutions that bring
-        brands closer to the people they serve.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section work" id="work">
-  <div class="work-intro">
-    <div>
-      <div class="section-label">03 / Selected Work</div>
-      <h2>Ideas into<br>experiences.</h2>
-    </div>
-
-    <p>
-      A selection of digital concepts exploring
-      design, identity and functionality.
-    </p>
-  </div>
-
-  <div class="work-grid">
-
-    <div class="work-card reveal">
-      <div class="work-image">
-        <span>MAISON FORME</span>
+      <div class="language-switch" aria-label="Choose language">
+        <button type="button" class="active" data-lang="en">EN</button>
+        <span>/</span>
+        <button type="button" data-lang="fi">FI</button>
       </div>
-      <h3>Maison Forme</h3>
-      <p>Architecture & Interior Design · Concept Project</p>
     </div>
+  </header>
 
-    <div class="work-card reveal">
-      <div class="work-image" style="background:#252522;">
-        <span style="color:#B99A70;">NORTHLINE</span>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-topline">
+          <span class="eyebrow" data-i18n="heroEyebrow">Independent Digital Design Studio</span>
+          <span class="eyebrow" data-i18n="heroLocation">Finland · Working Worldwide</span>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-copy reveal">
+            <div class="section-label" data-i18n="heroLabel">A different perspective</div>
+
+            <h1 data-i18n="heroTitle">
+              Digital experiences with a <em>distinct</em> point of view.
+            </h1>
+
+            <p class="hero-description" data-i18n="heroDescription">
+              We design and build distinctive digital experiences that bring brands to life and turn first impressions into lasting connections.
+            </p>
+
+            <a href="#work" class="text-link">
+              <span data-i18n="heroButton">Explore our work</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="hero-image-wrap reveal">
+            <div class="hero-image">
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+                alt="Warm contemporary architectural interior"
+              >
+            </div>
+            <div class="hero-image-caption" data-i18n="heroImageCaption">Designed for what comes next</div>
+          </div>
+        </div>
       </div>
-      <h3>Northline Motorsport</h3>
-      <p>Automotive Performance · Concept Project</p>
-    </div>
 
-    <div class="work-card reveal">
-      <div class="work-image" style="background:#D8D8CA;">
-        <span style="color:#777C68;">ELORA</span>
+      <div class="hero-index">01 / 06</div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro-strip">
+      <div class="container intro-strip-inner">
+        <p class="serif" data-i18n="introText">
+          Thoughtful design is not just about how things look. It is about how they make people feel.
+        </p>
+        <span class="eyebrow">AUVREN®</span>
       </div>
-      <h3>Elora Skin House</h3>
-      <p>Beauty & Wellness · Concept Project</p>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="studio" id="studio">
+      <div class="container studio-grid">
+        <div class="studio-side reveal">
+          <div class="section-label" data-i18n="studioLabel">01 / The studio</div>
+          <div class="studio-number">A.</div>
+        </div>
+
+        <div class="studio-content reveal">
+          <h2 data-i18n="studioTitle">
+            Good design makes an impression. <em>Great design makes it last.</em>
+          </h2>
+
+          <p data-i18n="studioText1">
+            AUVREN is an independent digital design studio focused on creating distinctive websites and digital experiences.
+          </p>
+
+          <p data-i18n="studioText2">
+            We believe that every brand has something worth expressing. Our role is to translate that identity into a digital presence that feels considered, memorable and genuinely useful.
+          </p>
+
+          <p data-i18n="studioText3">
+            From the first visual idea to the final details, every decision has a purpose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-label" data-i18n="servicesLabel">02 / What we do</div>
+            <h2 data-i18n="servicesTitle">Designed with<br>intention.</h2>
+          </div>
+          <p data-i18n="servicesIntro">
+            Digital solutions shaped around your brand, your audience and the experience you want to create.
+          </p>
+        </div>
+
+        <div class="service-list">
+          <div class="service-item reveal">
+            <span class="service-number">01</span>
+            <h3 data-i18n="service1Title">Website Design</h3>
+            <p data-i18n="service1Text">Distinctive visual concepts and carefully considered layouts that give your brand a memorable digital presence.</p>
+            <span class="service-arrow">↗</span>
+          </div>
+
+          <div class="service-item reveal">
+            <span class="service-number">02</span>
+            <h3 data-i18n="service2Title">Web Development</h3>
+            <p data-i18n="service2Text">Responsive, functional websites built with attention to detail, performance and usability.</p>
+            <span class="service-arrow">↗</span>
+          </div>
+
+          <div class="service-item reveal">
+            <span class="service-number">03</span>
+            <h3 data-i18n="service3Title">Digital Experiences</h3>
+            <p data-i18n="service3Text">Thoughtful digital interactions that make your website feel intuitive, engaging and distinctly yours.</p>
+            <span class="service-arrow">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="container">
+        <div class="work-heading reveal">
+          <div>
+            <div class="section-label" data-i18n="workLabel">03 / Selected work</div>
+            <h2 data-i18n="workTitle">Ideas made<br>visible.</h2>
+          </div>
+          <p data-i18n="workIntro">
+            A selection of creative directions exploring how different brands can come to life in the digital space.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+                alt="Contemporary luxury architecture and interior"
+                loading="lazy"
+              >
+              <div class="project-overlay"></div>
+            </div>
+            <div class="project-meta">
+              <h3>Maison Forme</h3>
+              <span data-i18n="maisonCategory">Architecture & Interiors</span>
+            </div>
+            <p class="project-description" data-i18n="maisonDescription">
+              An editorial digital identity inspired by architecture, materiality and timeless spaces.
+            </p>
+            <span class="concept-note" data-i18n="conceptLabel">Independent concept project</span>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"
+                alt="Premium performance sports car"
+                loading="lazy"
+              >
+              <div class="project-overlay"></div>
+            </div>
+            <div class="project-meta">
+              <h3>Northline Motorsport</h3>
+              <span data-i18n="northlineCategory">Automotive Performance</span>
+            </div>
+            <p class="project-description" data-i18n="northlineDescription">
+              A bold digital direction built around precision, performance and automotive culture.
+            </p>
+            <span class="concept-note" data-i18n="conceptLabel">Independent concept project</span>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=85"
+                alt="Minimal skincare and beauty products"
+                loading="lazy"
+              >
+              <div class="project-overlay"></div>
+            </div>
+            <div class="project-meta">
+              <h3>Elora Skin House</h3>
+              <span data-i18n="eloraCategory">Beauty & Wellness</span>
+            </div>
+            <p class="project-description" data-i18n="eloraDescription">
+              A calm and contemporary brand experience combining visual softness with clear functionality.
+            </p>
+            <span class="concept-note" data-i18n="conceptLabel">Independent concept project</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-label" data-i18n="approachLabel">04 / The process</div>
+
+        <div class="approach-heading reveal">
+          <h2 data-i18n="approachTitle">From first thought<br>to <em>final detail.</em></h2>
+          <p data-i18n="approachIntro">
+            Every successful project starts with understanding. We keep the process clear, collaborative and focused on what matters.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step-number">01</span>
+            <h3 data-i18n="step1Title">Discover</h3>
+            <p data-i18n="step1Text">We learn about your brand, your goals and what you want your digital presence to achieve.</p>
+          </div>
+
+          <div class="step reveal">
+            <span class="step-number">02</span>
+            <h3 data-i18n="step2Title">Define</h3>
+            <p data-i18n="step2Text">We shape the direction, structure and visual concept around your needs.</p>
+          </div>
+
+          <div class="step reveal">
+            <span class="step-number">03</span>
+            <h3 data-i18n="step3Title">Create</h3>
+            <p data-i18n="step3Text">We bring the approved direction to life through design and development.</p>
+          </div>
+
+          <div class="step reveal">
+            <span class="step-number">04</span>
+            <h3 data-i18n="step4Title">Launch</h3>
+            <p data-i18n="step4Text">We refine the details, test the experience and prepare your website for launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <div class="section-label" data-i18n="contactLabel">05 / Start a conversation</div>
+            <h2 data-i18n="contactTitle">Let's create<br>something <em>distinct.</em></h2>
+            <p class="contact-copy" data-i18n="contactText">
+              Have a project in mind or simply want to explore an idea? We'd love to hear what you're thinking.
+            </p>
+          </div>
+
+          <div class="contact-action">
+            <span class="eyebrow" data-i18n="contactEmailLabel">Tell us about your project</span>
+            <a class="contact-email" href="mailto:hello@auvren.com">hello@auvren.com ↗</a>
+            <span class="eyebrow" data-i18n="contactReply">Let's make it happen.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="footer-logo">AUVREN.</a>
+        <span class="footer-tagline">Designed for what's next.</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> AUVREN. <span data-i18n="footerRights">All rights reserved.</span></span>
+        <span data-i18n="footerDescriptor">Independent Digital Design Studio</span>
+      </div>
     </div>
+  </footer>
 
-  </div>
-</section>
+  <script>
+    const translations = {
+      en: {
+        navStudio: "Studio",
+        navServices: "Services",
+        navWork: "Work",
+        navApproach: "Approach",
+        navContact: "Contact",
 
-<section class="section contact" id="contact">
-  <div class="section-label">04 / Start a Conversation</div>
+        heroEyebrow: "Independent Digital Design Studio",
+        heroLocation: "Finland · Working Worldwide",
+        heroLabel: "A different perspective",
+        heroTitle: 'Digital experiences with a <em>distinct</em> point of view.',
+        heroDescription: "We design and build distinctive digital experiences that bring brands to life and turn first impressions into lasting connections.",
+        heroButton: "Explore our work",
+        heroImageCaption: "Designed for what comes next",
 
-  <h2>Let's create something<br><em>distinctive.</em></h2>
+        introText: "Thoughtful design is not just about how things look. It is about how they make people feel.",
 
-  <p>
-    Have a project in mind?<br>
-    We'd love to hear about it.
-  </p>
+        studioLabel: "01 / The studio",
+        studioTitle: 'Good design makes an impression. <em>Great design makes it last.</em>',
+        studioText1: "AUVREN is an independent digital design studio focused on creating distinctive websites and digital experiences.",
+        studioText2: "We believe that every brand has something worth expressing. Our role is to translate that identity into a digital presence that feels considered, memorable and genuinely useful.",
+        studioText3: "From the first visual idea to the final details, every decision has a purpose.",
 
-  <a href="mailto:hello@auvren.com" class="contact-link">
-    Get in touch ↗
-  </a>
-</section>
+        servicesLabel: "02 / What we do",
+        servicesTitle: "Designed with<br>intention.",
+        servicesIntro: "Digital solutions shaped around your brand, your audience and the experience you want to create.",
+        service1Title: "Website Design",
+        service1Text: "Distinctive visual concepts and carefully considered layouts that give your brand a memorable digital presence.",
+        service2Title: "Web Development",
+        service2Text: "Responsive, functional websites built with attention to detail, performance and usability.",
+        service3Title: "Digital Experiences",
+        service3Text: "Thoughtful digital interactions that make your website feel intuitive, engaging and distinctly yours.",
 
-</main>
+        workLabel: "03 / Selected work",
+        workTitle: "Ideas made<br>visible.",
+        workIntro: "A selection of creative directions exploring how different brands can come to life in the digital space.",
+        maisonCategory: "Architecture & Interiors",
+        maisonDescription: "An editorial digital identity inspired by architecture, materiality and timeless spaces.",
+        northlineCategory: "Automotive Performance",
+        northlineDescription: "A bold digital direction built around precision, performance and automotive culture.",
+        eloraCategory: "Beauty & Wellness",
+        eloraDescription: "A calm and contemporary brand experience combining visual softness with clear functionality.",
+        conceptLabel: "Independent concept project",
 
-<footer>
-  <div class="logo">AUVREN</div>
-  <div>DESIGNED FOR WHAT'S NEXT.</div>
-  <div>© 2026 AUVREN</div>
-</footer>
+        approachLabel: "04 / The process",
+        approachTitle: 'From first thought<br>to <em>final detail.</em>',
+        approachIntro: "Every successful project starts with understanding. We keep the process clear, collaborative and focused on what matters.",
+        step1Title: "Discover",
+        step1Text: "We learn about your brand, your goals and what you want your digital presence to achieve.",
+        step2Title: "Define",
+        step2Text: "We shape the direction, structure and visual concept around your needs.",
+        step3Title: "Create",
+        step3Text: "We bring the approved direction to life through design and development.",
+        step4Title: "Launch",
+        step4Text: "We refine the details, test the experience and prepare your website for launch.",
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+        contactLabel: "05 / Start a conversation",
+        contactTitle: "Let's create<br>something <em>distinct.</em>",
+        contactText: "Have a project in mind or simply want to explore an idea? We'd love to hear what you're thinking.",
+        contactEmailLabel: "Tell us about your project",
+        contactReply: "Let's make it happen.",
+
+        footerRights: "All rights reserved.",
+        footerDescriptor: "Independent Digital Design Studio"
+      },
+
+      fi: {
+        navStudio: "Studio",
+        navServices: "Palvelut",
+        navWork: "Työt",
+        navApproach: "Työtapa",
+        navContact: "Yhteystiedot",
+
+        heroEyebrow: "Riippumaton digitaalinen designstudio",
+        heroLocation: "Suomi · Toimimme maailmanlaajuisesti",
+        heroLabel: "Uusi näkökulma",
+        heroTitle: 'Digitaalisia kokemuksia <em>omaleimaisella</em> otteella.',
+        heroDescription: "Suunnittelemme ja toteutamme persoonallisia digitaalisia kokemuksia, jotka tuovat brändit esiin ja muuttavat ensivaikutelmat pysyviksi mielikuviksi.",
+        heroButton: "Tutustu töihimme",
+        heroImageCaption: "Suunniteltu tulevaisuutta varten",
+
+        introText: "Harkittu design ei kerro vain siitä, miltä jokin näyttää. Se kertoo siitä, miltä se tuntuu.",
+
+        studioLabel: "01 / Studio",
+        studioTitle: 'Hyvä design tekee vaikutuksen. <em>Erinomainen jättää jäljen.</em>',
+        studioText1: "AUVREN on riippumaton digitaalinen designstudio, joka keskittyy persoonallisten verkkosivustojen ja digitaalisten kokemusten luomiseen.",
+        studioText2: "Uskomme, että jokaisella brändillä on jotain omaa kerrottavanaan. Meidän tehtävämme on muuttaa tämä identiteetti digitaaliseksi kokonaisuudeksi, joka tuntuu harkitulta, mieleenpainuvalta ja aidosti hyödylliseltä.",
+        studioText3: "Ensimmäisestä visuaalisesta ideasta viimeisiin yksityiskohtiin jokaisella valinnalla on tarkoitus.",
+
+        servicesLabel: "02 / Mitä teemme",
+        servicesTitle: "Suunniteltu<br>tarkoituksella.",
+        servicesIntro: "Digitaalisia ratkaisuja, jotka rakentuvat brändisi, kohderyhmäsi ja tavoittelemiesi kokemusten ympärille.",
+        service1Title: "Verkkosivujen suunnittelu",
+        service1Text: "Persoonalliset visuaaliset konseptit ja harkitut sivurakenteet, jotka tekevät brändisi digitaalisesta ilmeestä mieleenpainuvan.",
+        service2Title: "Verkkosivujen toteutus",
+        service2Text: "Responsiivisia ja toimivia verkkosivustoja, joissa huomioidaan yksityiskohdat, suorituskyky ja käytettävyys.",
+        service3Title: "Digitaaliset kokemukset",
+        service3Text: "Harkittuja digitaalisia toimintoja, jotka tekevät verkkosivustosta intuitiivisen, kiinnostavan ja omaleimaisen.",
+
+        workLabel: "03 / Valikoituja töitä",
+        workTitle: "Ideat näkyviksi.",
+        workIntro: "Valikoima luovia konseptisuuntia, jotka tutkivat, miten erilaiset brändit voivat herätä eloon digitaalisessa ympäristössä.",
+        maisonCategory: "Arkkitehtuuri ja sisustus",
+        maisonDescription: "Editorial-henkinen digitaalinen identiteetti, jonka inspiraationa ovat arkkitehtuuri, materiaalit ja ajattomat tilat.",
+        northlineCategory: "Autourheilu ja suorituskyky",
+        northlineDescription: "Rohkea digitaalinen ilme, jonka ytimessä ovat tarkkuus, suorituskyky ja autokulttuuri.",
+        eloraCategory: "Kauneus ja hyvinvointi",
+        eloraDescription: "Rauhallinen ja moderni brändikokemus, jossa visuaalinen pehmeys yhdistyy selkeään toiminnallisuuteen.",
+        conceptLabel: "Itsenäinen konseptiprojekti",
+
+        approachLabel: "04 / Työskentelytapa",
+        approachTitle: 'Ensimmäisestä ajatuksesta<br><em>viimeiseen yksityiskohtaan.</em>',
+        approachIntro: "Jokainen onnistunut projekti alkaa ymmärryksestä. Pidämme yhteistyön selkeänä, osallistavana ja olennaiseen keskittyvänä.",
+        step1Title: "Tutustuminen",
+        step1Text: "Selvitämme brändisi, tavoitteesi ja sen, mitä haluat verkkosivustosi saavuttavan.",
+        step2Title: "Määrittely",
+        step2Text: "Luomme tarpeisiisi perustuvan suunnan, rakenteen ja visuaalisen konseptin.",
+        step3Title: "Toteutus",
+        step3Text: "Muutamme hyväksytyn suunnan toimivaksi kokonaisuudeksi designin ja kehityksen avulla.",
+        step4Title: "Julkaisu",
+        step4Text: "Viimeistelemme yksityiskohdat, testaamme käyttökokemuksen ja valmistelemme sivuston julkaisuun.",
+
+        contactLabel: "05 / Aloitetaan keskustelu",
+        contactTitle: 'Luodaan jotain <em>omaleimaista.</em>',
+        contactText: "Onko sinulla projekti mielessä tai haluatko vain tutkia uutta ideaa? Kuulemme mielellämme ajatuksistasi.",
+        contactEmailLabel: "Kerro meille projektistasi",
+        contactReply: "Tehdään siitä totta.",
+
+        footerRights: "Kaikki oikeudet pidätetään.",
+        footerDescriptor: "Riippumaton digitaalinen designstudio"
+      }
+    };
+
+    const languageButtons = document.querySelectorAll("[data-lang]");
+    const menuToggle = document.getElementById("menuToggle");
+    const navArea = document.getElementById("navArea");
+
+    function setLanguage(language) {
+      const selected = translations[language] ? language : "en";
+
+      document.documentElement.lang = selected;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+
+        if (translations[selected][key]) {
+          element.innerHTML = translations[selected][key];
+        }
+      });
+
+      languageButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.lang === selected);
+      });
+
+      try {
+        localStorage.setItem("auvren-language", selected);
+      } catch (error) {
+        // Language switching still works if browser storage is unavailable.
+      }
     }
-  });
-}, {
-  threshold: 0.15
-});
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-</script>
+    languageButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navArea.classList.toggle("open");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        navArea.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    let savedLanguage = "en";
+
+    try {
+      savedLanguage = localStorage.getItem("auvren-language") || "en";
+    } catch (error) {
+      savedLanguage = "en";
+    }
+
+    setLanguage(savedLanguage);
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
 
 </body>
 </html>
+
+
+
 
