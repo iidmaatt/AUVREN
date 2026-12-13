@@ -981,6 +981,117 @@
         transform: none;
       }
     }
+    
+/* CONTACT FORM */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--taupe, #82776B);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid rgba(130, 119, 107, 0.45);
+  border-radius: 0;
+  background: transparent;
+  color: var(--charcoal, #24211E);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-bottom-color: var(--bronze, #B99A70);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+.form-field select option {
+  color: #24211E;
+  background: #F5F1EA;
+}
+
+.contact-submit {
+  align-self: flex-start;
+  padding: 15px 25px;
+  margin-top: 8px;
+  border: 1px solid #B99A70;
+  background: #B99A70;
+  color: #090909;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.contact-submit:hover {
+  background: transparent;
+  color: #24211E;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--taupe, #82776B);
+  line-height: 1.6;
+  margin-top: -8px;
+}
+
+.contact-reply {
+  display: block;
+  margin-top: 24px;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -5000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .contact-form {
+    gap: 17px;
+  }
+
+  .contact-submit {
+    width: 100%;
+    text-align: center;
+  }
+}
+
   </style>
 </head>
 
@@ -1240,27 +1351,89 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div>
-            <div class="section-label" data-i18n="contactLabel">05 / Start a conversation</div>
-            <h2 data-i18n="contactTitle">Let's create<br>something <em>distinct.</em></h2>
-            <p class="contact-copy" data-i18n="contactText">
-              Have a project in mind or simply want to explore an idea? We'd love to hear what you're thinking.
-            </p>
+   
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <div class="section-label" data-i18n="contactLabel">05 / Start a conversation</div>
+        <h2 data-i18n="contactTitle">Let's create<br>something <em>distinct.</em></h2>
+        <p class="contact-copy" data-i18n="contactText">
+          Have a project in mind or simply want to explore an idea? We'd love to hear what you're thinking.
+        </p>
+      </div>
+
+      <div class="contact-action">
+        <span class="eyebrow" data-i18n="contactFormIntro">Tell us about your project</span>
+
+        <form class="contact-form" action="https://formspree.io/f/xrpkqale" method="POST">
+          <input type="hidden" name="_subject" value="New project inquiry | AUVREN">
+
+          <!-- Anti-spam field -->
+          <div class="form-honeypot" aria-hidden="true">
+            <label>Leave this field empty
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </label>
           </div>
 
-          <div class="contact-action">
-            <span class="eyebrow" data-i18n="contactEmailLabel">Tell us about your project</span>
-            <a class="contact-email" href="mailto:hello@auvren.com">hello@auvren.com ↗</a>
-            <span class="eyebrow" data-i18n="contactReply">Let's make it happen.</span>
+          <div class="form-field">
+            <label for="contact-name" data-i18n="formName">Name *</label>
+            <input id="contact-name" type="text" name="name" required autocomplete="name">
           </div>
-        </div>
+
+          <div class="form-field">
+            <label for="contact-email" data-i18n="formEmail">Email address *</label>
+            <input id="contact-email" type="email" name="email" required autocomplete="email">
+          </div>
+
+          <div class="form-field">
+            <label for="contact-company" data-i18n="formCompany">Company / Brand</label>
+            <input id="contact-company" type="text" name="company" autocomplete="organization">
+          </div>
+
+          <div class="form-field">
+            <label for="contact-service" data-i18n="formService">What are you looking for? *</label>
+            <select id="contact-service" name="service" required>
+              <option value="" selected disabled data-i18n="formServiceDefault">Select a service</option>
+              <option value="Website design" data-i18n="formService1">Website design</option>
+              <option value="Web development" data-i18n="formService2">Web development</option>
+              <option value="Digital experience" data-i18n="formService3">Digital experience</option>
+              <option value="Other" data-i18n="formService4">Something else</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-budget" data-i18n="formBudget">Estimated budget</label>
+            <select id="contact-budget" name="budget">
+              <option value="" selected data-i18n="formBudgetDefault">Select a budget (optional)</option>
+              <option value="Under €1,000" data-i18n="formBudget1">Under €1,000</option>
+              <option value="€1,000–€2,500">€1,000–€2,500</option>
+              <option value="€2,500–€5,000">€2,500–€5,000</option>
+              <option value="€5,000+" data-i18n="formBudget4">€5,000+</option>
+              <option value="Not sure yet" data-i18n="formBudget5">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message" data-i18n="formMessage">Tell us about your project *</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button class="contact-submit" type="submit" data-i18n="formSubmit">
+            Send inquiry ↗
+          </button>
+
+          <p class="form-note" data-i18n="formNote">We'll get back to you as soon as possible.</p>
+        </form>
+
+        <span class="eyebrow contact-reply" data-i18n="contactReply">Let's make it happen.</span>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</section>
+</main>
+
 
   <!-- FOOTER -->
   <footer>
@@ -1335,11 +1508,31 @@
         step4Title: "Launch",
         step4Text: "We refine the details, test the experience and prepare your website for launch.",
 
+      
+
         contactLabel: "05 / Start a conversation",
         contactTitle: "Let's create<br>something <em>distinct.</em>",
         contactText: "Have a project in mind or simply want to explore an idea? We'd love to hear what you're thinking.",
-        contactEmailLabel: "Tell us about your project",
+
+        contactFormIntro: "Tell us about your project",
         contactReply: "Let's make it happen.",
+        formName: "Name *",
+        formEmail: "Email address *",
+        formCompany: "Company / Brand",
+        formService: "What are you looking for? *",
+        formServiceDefault: "Select a service",
+        formService1: "Website design",
+        formService2: "Web development",
+        formService3: "Digital experience",
+        formService4: "Something else",
+        formBudget: "Estimated budget",
+        formBudgetDefault: "Select a budget (optional)",
+        formBudget1: "Under €1,000",
+        formBudget4: "€5,000+",
+        formBudget5: "Not sure yet",
+        formMessage: "Tell us about your project *",
+        formSubmit: "Send inquiry ↗",
+        formNote: "We'll get back to you as soon as possible.",
 
         footerRights: "All rights reserved.",
         footerDescriptor: "Independent Digital Design Studio"
@@ -1404,8 +1597,25 @@
         contactLabel: "05 / Aloitetaan keskustelu",
         contactTitle: 'Luodaan jotain <em>omaleimaista.</em>',
         contactText: "Onko sinulla projekti mielessä tai haluatko vain tutkia uutta ideaa? Kuulemme mielellämme ajatuksistasi.",
-        contactEmailLabel: "Kerro meille projektistasi",
-        contactReply: "Tehdään siitä totta.",
+      contactFormIntro: "Kerro meille projektistasi",
+contactReply: "Tehdään siitä totta.",
+formName: "Nimi *",
+formEmail: "Sähköpostiosoite *",
+formCompany: "Yritys / Brändi",
+formService: "Mitä etsit? *",
+formServiceDefault: "Valitse palvelu",
+formService1: "Verkkosivujen suunnittelu",
+formService2: "Verkkosivujen toteutus",
+formService3: "Digitaalinen kokemus",
+formService4: "Jotain muuta",
+formBudget: "Arvioitu budjetti",
+formBudgetDefault: "Valitse budjetti (vapaaehtoinen)",
+formBudget1: "Alle 1 000 €",
+formBudget4: "Yli 5 000 €",
+formBudget5: "En ole vielä varma",
+formMessage: "Kerro meille projektistasi *",
+formSubmit: "Lähetä yhteydenotto ↗",
+formNote: "Palaamme asiaan mahdollisimman pian.",
 
         footerRights: "Kaikki oikeudet pidätetään.",
         footerDescriptor: "Riippumaton digitaalinen designstudio"
