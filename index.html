@@ -1174,43 +1174,31 @@
 
 <body>
 
-  <header>
-    <a href="#home" class="logo" aria-label="Studio YAERN">
-  <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
-    <path d="M8 8 L42 48 L42 92 M76 8 L42 48"
-          fill="none" stroke="currentColor" stroke-width="8"
-          stroke-linejoin="miter"/>
-    <path d="M42 92 L70 10 L98 92 M55 58 H85"
-          fill="none" stroke="currentColor" stroke-width="8"
-          stroke-linejoin="miter"/>
-  </svg>
+<div class="brand-float">
+  <a href="#home" aria-label="Studio YAERN">
+    <img src="yaern-logo.svg" alt="Studio YAERN" class="brand-logo">
+  </a>
+</div>
 
-  <span class="logo-divider"></span>
+<header>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
-  <span class="logo-type">
-    <span class="logo-studio">STUDIO</span>
-    <span class="logo-name">YAERN</span>
-  </span>
-</a>
+  <div class="nav-area" id="navArea">
+    <nav>
+      <a href="#studio" data-i18n="navStudio">Studio</a>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#work" data-i18n="navWork">Work</a>
+      <a href="#approach" data-i18n="navApproach">Approach</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-
-    <div class="nav-area" id="navArea">
-      <nav>
-        <a href="#studio" data-i18n="navStudio">Studio</a>
-        <a href="#services" data-i18n="navServices">Services</a>
-        <a href="#work" data-i18n="navWork">Work</a>
-        <a href="#approach" data-i18n="navApproach">Approach</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
-      </nav>
-
-      <div class="language-switch" aria-label="Choose language">
-        <button type="button" class="active" data-lang="en">EN</button>
-        <span>/</span>
-        <button type="button" data-lang="fi">FI</button>
-      </div>
+    <div class="language-switch" aria-label="Choose language">
+      <button type="button" class="active" data-lang="en">EN</button>
+      <span>/</span>
+      <button type="button" data-lang="fi">FI</button>
     </div>
-  </header>
+  </div>
+</header>
 
   <main>
     <!-- HERO -->
