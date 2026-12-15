@@ -195,11 +195,12 @@ nav a:hover {
   cursor: pointer;
 }
 
+
 /* HERO */
 
 .hero {
-  min-height: 690px;
-  padding: 105px 0 90px;
+  min-height: 760px;
+  padding: 115px 0 105px;
   position: relative;
   overflow: hidden;
   background: var(--dark);
@@ -209,30 +210,31 @@ nav a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 52px;
+  margin-bottom: 68px;
   color: var(--taupe);
 }
 
 .hero-main {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 65px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 85px;
   align-items: center;
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
+  padding-bottom: 25px;
 }
 
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(68px, 8.3vw, 116px);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-size: clamp(76px, 8.8vw, 124px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
   font-weight: 400;
-  max-width: 720px;
-  margin: 25px 0 30px;
+  max-width: 760px;
+  margin: 28px 0 34px;
 }
 
 .hero h1 em {
@@ -245,14 +247,14 @@ nav a:hover {
   color: var(--taupe);
   font-size: 13px;
   line-height: 2;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 24px;
-  padding-bottom: 10px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--bronze);
   font-size: 10px;
   font-weight: 700;
@@ -271,8 +273,9 @@ nav a:hover {
 }
 
 .hero-image-wrap {
-  height: 460px;
+  height: 540px;
   position: relative;
+  margin-right: 20px;
 }
 
 .hero-image {
@@ -281,6 +284,10 @@ nav a:hover {
 }
 
 .hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
   transition: transform 1s ease;
 }
 
@@ -290,15 +297,14 @@ nav a:hover {
 
 .hero-image-caption {
   position: absolute;
-  right: -24px;
-  bottom: 24px;
-  background: var(--paper);
+  right: 0;
+  bottom: 0;
+  background: rgba(16, 14, 12, 0.88);
   color: var(--ivory);
-  padding: 16px 20px;
+  padding: 15px 19px;
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  writing-mode: vertical-rl;
 }
 
 .hero-index {
@@ -309,6 +315,66 @@ nav a:hover {
   font-size: 10px;
   letter-spacing: 0.15em;
 }
+
+/* HERO RESPONSIVE */
+
+@media (max-width: 900px) {
+  .hero-main {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(64px, 9vw, 92px);
+  }
+
+  .hero-image-wrap {
+    height: 440px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: auto;
+    padding: 70px 0 90px;
+  }
+
+  .hero-topline {
+    gap: 15px;
+    margin-bottom: 45px;
+    align-items: flex-start;
+  }
+
+  .hero-topline .eyebrow {
+    font-size: 8px;
+  }
+
+  .hero-main {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .hero-copy {
+    padding-bottom: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(62px, 15vw, 88px);
+    max-width: 100%;
+  }
+
+  .hero-image-wrap {
+    height: 390px;
+    margin-right: 0;
+    margin-left: 12px;
+  }
+
+  .hero-index {
+    left: 20px;
+    bottom: 25px;
+  }
+}
+
 
 /* INTRO STRIP */
 
