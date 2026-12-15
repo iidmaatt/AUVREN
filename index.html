@@ -108,12 +108,51 @@
       background: var(--ivory);
     }
 
-    .logo {
-      font-family: var(--serif);
-      font-size: 34px;
-      letter-spacing: 0.09em;
-      font-weight: 600;
-    }
+   .logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: var(--ivory);
+}
+
+.logo-mark {
+  width: 49px;
+  height: 49px;
+  color: var(--bronze);
+  flex-shrink: 0;
+}
+
+.logo-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--bronze);
+  opacity: 0.8;
+}
+
+.logo-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.logo-studio {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.48em;
+  font-weight: 500;
+  margin-left: 4px;
+  line-height: 1.4;
+}
+
+.logo-name {
+  font-family: var(--serif);
+  font-size: 36px;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  line-height: 1;
+}
 
     .nav-area {
       display: flex;
@@ -1107,6 +1146,28 @@
 .contact-box .contact-action {
   align-self: start;
 }
+    @media (max-width: 700px) {
+  .logo {
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 39px;
+    height: 39px;
+  }
+
+  .logo-divider {
+    height: 39px;
+  }
+
+  .logo-name {
+    font-size: 29px;
+  }
+
+  .logo-studio {
+    font-size: 9px;
+  }
+}
 
   </style>
 </head>
@@ -1114,7 +1175,23 @@
 <body>
 
   <header>
-    <a href="#home" class="logo">STUDIO YAERN.</a>
+    <a href="#home" class="logo" aria-label="Studio YAERN">
+  <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M8 8 L42 48 L42 92 M76 8 L42 48"
+          fill="none" stroke="currentColor" stroke-width="8"
+          stroke-linejoin="miter"/>
+    <path d="M42 92 L70 10 L98 92 M55 58 H85"
+          fill="none" stroke="currentColor" stroke-width="8"
+          stroke-linejoin="miter"/>
+  </svg>
+
+  <span class="logo-divider"></span>
+
+  <span class="logo-type">
+    <span class="logo-studio">STUDIO</span>
+    <span class="logo-name">YAERN</span>
+  </span>
+</a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
