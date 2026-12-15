@@ -93,7 +93,24 @@
       height: 1px;
       background: var(--bronze);
     }
+.brand-float {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px 20px;
+}
 
+.brand-float a {
+  display: block;
+  line-height: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
     /* HEADER */
 
     header {
@@ -116,43 +133,7 @@
   color: var(--ivory);
 }
 
-.logo-mark {
-  width: 49px;
-  height: 49px;
-  color: var(--bronze);
-  flex-shrink: 0;
-}
 
-.logo-divider {
-  width: 1px;
-  height: 48px;
-  background: var(--bronze);
-  opacity: 0.8;
-}
-
-.logo-type {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-}
-
-.logo-studio {
-  font-family: var(--serif);
-  font-size: 11px;
-  letter-spacing: 0.48em;
-  font-weight: 500;
-  margin-left: 4px;
-  line-height: 1.4;
-}
-
-.logo-name {
-  font-family: var(--serif);
-  font-size: 36px;
-  letter-spacing: 0.12em;
-  font-weight: 500;
-  line-height: 1;
-}
 
     .nav-area {
       display: flex;
@@ -817,9 +798,7 @@
         padding: 0 22px;
       }
 
-      .logo {
-        font-size: 30px;
-      }
+     
 
       .menu-toggle {
         display: block;
@@ -1147,27 +1126,7 @@
   align-self: start;
 }
     @media (max-width: 700px) {
-  .logo {
-    gap: 10px;
-  }
-
-  .logo-mark {
-    width: 39px;
-    height: 39px;
-  }
-
-  .logo-divider {
-    height: 39px;
-  }
-
-  .logo-name {
-    font-size: 29px;
-  }
-
-  .logo-studio {
-    font-size: 9px;
-  }
-}
+ 
 
   </style>
 </head>
