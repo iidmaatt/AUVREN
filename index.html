@@ -2335,6 +2335,28 @@ footer {
   }
 }
 
+
+/* STUDIO BRAND MARK: cropped YA wordmark from the original logo */
+.studio-number {
+  width: 100px;
+  height: 55px;
+  flex: 0 0 auto;
+  font-size: 0;
+  background-image: url("Yaern Studio Luxury Logo (1).png");
+  background-repeat: no-repeat;
+  background-size: 667px auto;
+  background-position: -270px -158px;
+}
+
+@media (max-width: 700px) {
+  .studio-number {
+    width: 88px;
+    height: 49px;
+    background-size: 587px auto;
+    background-position: -238px -139px;
+  }
+}
+
 </style>
 
 </head>
@@ -2424,7 +2446,7 @@ footer {
       <div class="container studio-grid">
         <div class="studio-side reveal">
           <div class="section-label" data-i18n="studioLabel">01 / The studio</div>
-          <div class="studio-number" aria-hidden="true">Y.</div>
+          <div class="studio-number" role="img" aria-label="YA"></div>
         </div>
 
         <div class="studio-content reveal">
