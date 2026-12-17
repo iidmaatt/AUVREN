@@ -2324,17 +2324,20 @@ footer {
   }
 }
 /* STUDIO BRAND MARK */
-.studio-logo {
+.studio-side img.studio-logo {
   display: block;
-  width: 85px;
-  height: auto;
+  width: 85px !important;
+  max-width: 85px;
+  height: auto !important;
   object-fit: contain;
-  flex: 0 0 auto;
+  flex: 0 0 85px;
 }
 
 @media (max-width: 700px) {
-  .studio-logo {
-    width: 72px;
+  .studio-side img.studio-logo {
+    width: 72px !important;
+    max-width: 72px;
+    flex-basis: 72px;
   }
 }
 /* MOBILE LOGO */
