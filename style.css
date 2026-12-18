@@ -96,7 +96,7 @@ header {
   border-bottom: 1px solid var(--line);
   position: relative;
   z-index: 20;
-  background: var(--dark);
+  background: transparent;
 }
 
 .nav-area {
