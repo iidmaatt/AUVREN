@@ -764,18 +764,6 @@ footer {
     width: min(100% - 60px, 700px);
   }
 
-  .hero {
-    padding-top: 75px;
-  }
-
-  .hero-main {
-    grid-template-columns: 1fr 0.85fr;
-    gap: 35px;
-  }
-
-  .hero-image-wrap {
-    height: 390px;
-  }
 
   .studio-grid {
     gap: 45px;
@@ -836,32 +824,6 @@ footer {
 
   .container {
     width: calc(100% - 44px);
-  }
-
-  .hero {
-    padding: 65px 0 80px;
-  }
-
-  .hero-topline {
-    margin-bottom: 35px;
-  }
-
-  .hero-main {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .hero h1 {
-    font-size: clamp(65px, 16vw, 94px);
-  }
-
-  .hero-image-wrap {
-    height: 350px;
-    margin-right: 15px;
-  }
-
-  .hero-image-caption {
-    right: -15px;
   }
 
   .hero-index {
@@ -2032,6 +1994,8 @@ footer {
   justify-content: space-between;
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  background: var(--dark);
 }
 
 .hero .container {
