@@ -93,19 +93,18 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 20;
-  background: linear-gradient(
-    to bottom,
-    var(--dark) 0%,
-    rgba(25, 20, 17, 0.85) 45%,
-    rgba(25, 20, 17, 0) 100%
-  );
-  border-bottom: none;
-}
+  border-bottom: 1px solid var(--line);
+ position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 20;
+background: linear-gradient(
+  to bottom,
+  var(--dark) 0%,
+  var(--dark) 65%,
+  rgba(25, 20, 17, 0) 100%
+);
 
 .nav-area {
   display: flex;
@@ -165,6 +164,7 @@ nav a:hover {
   font-size: 24px;
   cursor: pointer;
 }
+
 
 .text-link {
   display: inline-flex;
